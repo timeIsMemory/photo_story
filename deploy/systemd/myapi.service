@@ -1,0 +1,24 @@
+# 服务器位置:/etc/systemd/system/myapi.service
+# 启用方式:systemctl daemon-reload && systemctl enable --now myapi
+
+[Unit]
+Description=My first Node API
+After=network.target
+
+[Service]
+# systemd 不会加载 nvm,所以必须写 node 的绝对路径(用 `which node` 查;需要 Node 22.5+,因为用了内置 node:sqlite)
+# 下面的路径是示例,按你的服务器修改
+ExecStart=/usr/bin/node /opt/myapi/server.js
+WorkingDirectory=/opt/myapi
+# 可选:/opt/myapi/.env 里的 ADMIN_USERNAME / ADMIN_PASSWORD 只在“还没有任何账号”时用来创建站长账号(首次升级/新装),
+# 用 deploy/set-admin-password.sh --bootstrap 生成;也可设 DEFAULT_MAX_PHOTOS=每人默认照片额度(默认 500)。文件不存在也能启动
+EnvironmentFile=-/opt/myapi/.env
+# 进程退出(崩溃)后自动重启,间隔 3 秒
+Restart=always
+RestartSec=3
+# 生产环境建议改成专用的普通用户(并把 WorkingDirectory/data 的属主改成它)
+User=root
+
+[Install]
+# 开机自启:在多用户模式下启动
+WantedBy=multi-user.target

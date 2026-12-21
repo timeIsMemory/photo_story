@@ -1,0 +1,30 @@
+{
+  "name": "photo-story",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "生活点滴纪念网页：时光轴 / 相册 / 足迹 / 清单 / 留言",
+  "scripts": {
+    "dev": "node scripts/make-thumbs.mjs && vite",
+    "thumbs": "node scripts/make-thumbs.mjs",
+    "build": "node scripts/make-thumbs.mjs && vue-tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/newsreader": "^5.2.5",
+    "gsap": "^3.12.7",
+    "leaflet": "^1.9.4",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.15",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.33.5",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "vue-tsc": "^2.2.0"
+  }
+}

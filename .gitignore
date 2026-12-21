@@ -1,0 +1,23 @@
+# 依赖 / 构建产物 / 截图
+node_modules/
+dist/
+shots/
+*.log
+
+# 运行时数据：数据库、上传的照片、密钥、密码，绝不能进仓库
+data/
+.env
+*.db
+*.db-wal
+*.db-shm
+*.migrated
+
+# 个人部署配置（真实主机/域名），只保留 deploy/config.example.sh
+deploy/config.local.sh
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.cursor/
