@@ -1,0 +1,46 @@
+name: Deploy demo
+
+# 把演示站（示例数据 + 程序生成的示例照片，无后端）发布到 GitHub Pages。
+# 首次使用：仓库 Settings → Pages → Build and deployment → Source 选 "GitHub Actions"。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: photo_story/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: photo_story
+      - run: pnpm run build:demo
+        working-directory: photo_story
+        env:
+          DEMO_BASE: /${{ github.event.repository.name }}/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: photo_story/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

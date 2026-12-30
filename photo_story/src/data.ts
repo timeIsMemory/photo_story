@@ -1,11 +1,11 @@
-import profileJson from '../content/profile.json'
-import timelineJson from '../content/timeline.json'
-import albumsJson from '../content/albums.json'
-import placesJson from '../content/places.json'
-import wishlistJson from '../content/wishlist.json'
-import milestonesJson from '../content/milestones.json'
-import photosJson from '../content/photos.generated.json'
-import { siteUser } from './site'
+import profileJson from '@content/profile.json'
+import timelineJson from '@content/timeline.json'
+import albumsJson from '@content/albums.json'
+import placesJson from '@content/places.json'
+import wishlistJson from '@content/wishlist.json'
+import milestonesJson from '@content/milestones.json'
+import photosJson from '@content/photos.generated.json'
+import { DEMO, siteUser } from './site'
 
 export interface Profile {
   name: string; nameZh: string; tagline: string; taglineZh: string
@@ -44,6 +44,7 @@ async function getJson(url: string): Promise<{ status: number; body: unknown }> 
   }
 }
 async function loadSite(): Promise<{ state: SiteState; remote: Remote }> {
+  if (DEMO) return { state: 'site', remote: {} } // 演示站没有后端,直接用打包进来的示例内容
   if (!siteUser) return { state: 'portal', remote: {} }
   const { status, body } = await getJson(`/api/u/${siteUser}/content`)
   if (status === 404) return { state: 'missing', remote: {} }
@@ -56,11 +57,11 @@ export const siteState: SiteState = loaded.state
 export const siteUid = remote.user?.id ?? 0
 /** 留言板开关和备案号;后端不可用时默认开着留言板、不显示备案号 */
 export const siteSettings: SiteSettings = {
-  guestbook: true, icp: '', police: '',
+  guestbook: !DEMO, icp: '', police: '', // 演示站没有后端,关掉留言板
   ...(remote.site ?? (siteState === 'site' ? {} : ((await getJson('/api/site')).body as Partial<SiteSettings>))),
 }
 
-export const profile = (remote.profile ?? (siteUser ? { ...profileJson, name: siteUser, owner: siteUser, siteTitle: `${siteUser} · 生活点滴` } : profileJson)) as Profile
+export const profile = (remote.profile ?? (siteUser && !DEMO ? { ...profileJson, name: siteUser, owner: siteUser, siteTitle: `${siteUser} · 生活点滴` } : profileJson)) as Profile
 export const timeline = [...((remote.timeline ?? timelineJson) as TimelineEntry[])].sort((a, b) => b.date.localeCompare(a.date))
 export const albums = (remote.albums ?? albumsJson) as Album[]
 export const places = [...((remote.places ?? placesJson) as Place[])].sort((a, b) => a.date.localeCompare(b.date))
@@ -73,8 +74,9 @@ export type PhotoSize = 'thumb' | 'medium' | 'full'
 export function photoUrl(id: string, size: PhotoSize = 'medium'): string {
   const m = photoMeta[id]
   if (m?.up) return `/uploads/${siteUid}/${id}-${size}.webp`
-  if (size === 'full') return `/photos/${id}${m?.ext ?? '.jpg'}`
-  return `/photos/${size}/${id}.webp`
+  const base = import.meta.env.BASE_URL // 普通部署是 '/',演示站在子路径下
+  if (size === 'full') return `${base}photos/${id}${m?.ext ?? '.jpg'}`
+  return `${base}photos/${size}/${id}.webp`
 }
 export function photoRatio(id: string): number {
   const m = photoMeta[id]

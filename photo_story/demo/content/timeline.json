@@ -1,0 +1,10 @@
+[
+  { "id": "t-first-light", "date": "2025-03-01", "title": "开始记录", "text": "给自己建了一个小站。想法很简单：以后回头看，不至于只剩下一堆没名字的照片。", "location": "杭州", "tags": ["开始"], "photos": ["first-light"] },
+  { "id": "t-tea", "date": "2025-04-12", "title": "龙井村的一个早晨", "text": "天没亮就上了山。雾还没散，茶园一层一层铺开，采茶的阿姨已经在干活了。买了二两新茶，回来泡了一下午。", "location": "杭州", "tags": ["旅行", "茶"], "photos": ["tea-terrace", "green-slope"] },
+  { "id": "t-sea", "date": "2025-07-20", "title": "厦门的海", "text": "傍晚在环岛路骑车，太阳掉进海里之前有几分钟，整片海都是金色的。后来在码头吃了一碗沙茶面。", "location": "厦门", "tags": ["旅行", "海"], "photos": ["sea-sunset", "harbor-noon"] },
+  { "id": "t-city", "date": "2025-10-03", "title": "成都，夜里十点", "text": "火锅店的队排到了街角。吃完沿着河走了很久，桥上全是人，谁也不着急回家。", "location": "成都", "tags": ["城市", "夜晚"], "photos": ["city-night", "skyline-blue"] },
+  { "id": "t-snow", "date": "2026-01-18", "title": "第一次看见雪山", "text": "高原反应比想象的厉害，但是转过山口的那一刻，什么都忘了。山很白，天很蓝，安静得能听见自己的心跳。", "location": "拉萨", "tags": ["旅行", "雪山"], "photos": ["snow-ridge", "white-pass"] },
+  { "id": "t-dune", "date": "2026-05-02", "title": "鸣沙山日落", "text": "爬到沙脊上等日落，风把脚印一点点抹平。想起有人说，沙漠会让人变得诚实。", "location": "敦煌", "tags": ["旅行", "沙漠"], "photos": ["dune-light", "dusk-peaks"] },
+  { "id": "t-lake", "date": "2026-08-15", "title": "洱海边慢下来", "text": "在大理住了一个星期，什么计划也没有。早上看雾从湖面散开，下午在院子里看书，晚上数星星。", "location": "大理", "tags": ["慢生活"], "photos": ["lake-mist", "fog-valley", "star-field"] },
+  { "id": "t-dawn", "date": "2026-11-09", "title": "又是一年", "text": "翻了翻这个小站，已经记了好几条。有些日子很普通，但正因为写下来了，它们才没有被忘掉。", "location": "杭州", "tags": ["日常"], "photos": ["dawn-hills"] }
+]

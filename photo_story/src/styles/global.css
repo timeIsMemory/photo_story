@@ -80,7 +80,7 @@ a.header-edition:hover, .beian a:hover { color: var(--ember); }
 
 /* ---- 内容区 ---- */
 #main { position: relative; z-index: 2; min-height: 100vh; padding-top: var(--header-h); }
-.page-head { min-height: min(62vh, 560px); display: flex; align-items: flex-end; padding: 8vh 0 44px; }
+.page-head { display: flex; align-items: flex-end; padding: 150px 0 44px; }
 .page-head .head-copy { max-width: 560px; }
 .kicker { font: 11px / 1 var(--mono); letter-spacing: .32em; color: var(--sea); margin-bottom: 18px; display: flex; align-items: center; gap: 14px; }
 .kicker b { font: italic 400 22px / 1 var(--serif); color: var(--ember); letter-spacing: 0; }
@@ -131,7 +131,7 @@ button.tag.on { background: var(--sea); color: var(--void); border-color: var(--
   }
   .menu-open .navigation { opacity: 1; transform: none; pointer-events: auto; }
   .navigation a { padding: 14px 8px; font-size: 16px; border-radius: 0; border-bottom: 1px solid var(--line-soft); }
-    .page-head { min-height: 380px; padding-top: 150px; }
+    .page-head { padding-top: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

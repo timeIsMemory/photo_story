@@ -2,3 +2,7 @@ node_modules/
 dist/
 shots/
 *.log
+
+# 演示站构建产物
+.demo-public/
+demo/content/photos.generated.json

@@ -1,0 +1,19 @@
+[
+  { "id": "a-mountain", "title": "山与雾", "desc": "走过的山，和山里的天气。", "cover": "snow-ridge", "photos": [
+    { "src": "snow-ridge", "caption": "雪山脚下", "date": "2026-01-18" },
+    { "src": "white-pass", "caption": "山口", "date": "2026-01-18" },
+    { "src": "dusk-peaks", "caption": "暮色里的山脊", "date": "2026-05-02" },
+    { "src": "fog-valley", "caption": "山谷的雾", "date": "2026-08-15" },
+    { "src": "dawn-hills", "caption": "清晨的丘陵", "date": "2026-11-09" }
+  ] },
+  { "id": "a-water", "title": "海与湖", "desc": "水边的光。", "cover": "sea-sunset", "photos": [
+    { "src": "sea-sunset", "caption": "环岛路的日落", "date": "2025-07-20" },
+    { "src": "harbor-noon", "caption": "码头", "date": "2025-07-21" },
+    { "src": "lake-mist", "caption": "洱海清晨", "date": "2026-08-15" }
+  ] },
+  { "id": "a-night", "title": "夜晚", "desc": "城市和星空。", "cover": "city-night", "photos": [
+    { "src": "city-night", "caption": "河边的灯", "date": "2025-10-03" },
+    { "src": "skyline-blue", "caption": "蓝调时刻", "date": "2025-10-04" },
+    { "src": "star-field", "caption": "院子里的星星", "date": "2026-08-16" }
+  ] }
+]

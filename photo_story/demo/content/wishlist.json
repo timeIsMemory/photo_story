@@ -1,0 +1,10 @@
+[
+  { "id": "w1", "title": "看一次雪山", "category": "旅行", "done": true, "doneDate": "2026-01-18", "note": "拉萨，做到了。" },
+  { "id": "w2", "title": "在沙漠里看日落", "category": "旅行", "done": true, "doneDate": "2026-05-02", "note": "敦煌。" },
+  { "id": "w3", "title": "去一次海边住一周", "category": "旅行", "done": false, "note": "冬天去南方的海。" },
+  { "id": "w4", "title": "看一次极光", "category": "旅行", "done": false, "note": "" },
+  { "id": "w5", "title": "学会冲咖啡拉花", "category": "技能", "done": false, "note": "先从心形开始。" },
+  { "id": "w6", "title": "跑完一个半程马拉松", "category": "运动", "done": false, "note": "" },
+  { "id": "w7", "title": "把这个小站写满一百条", "category": "生活", "done": false, "note": "现在 7 条。" },
+  { "id": "w8", "title": "给家人拍一组照片", "category": "生活", "done": true, "doneDate": "2025-10-01", "note": "国庆回家拍的。" }
+]

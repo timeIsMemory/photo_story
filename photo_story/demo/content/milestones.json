@@ -1,0 +1,5 @@
+[
+  { "id": "m1", "title": "小站的生日", "date": "2025-03-01", "repeat": "yearly" },
+  { "id": "m2", "title": "第一次看雪山", "date": "2026-01-18", "repeat": "yearly" },
+  { "id": "m3", "title": "半马报名截止", "date": "2027-03-01", "repeat": "once" }
+]

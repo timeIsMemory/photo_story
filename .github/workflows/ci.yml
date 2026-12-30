@@ -34,6 +34,8 @@ jobs:
         working-directory: photo_story
       - run: pnpm run build
         working-directory: photo_story
+      - run: pnpm run build:demo
+        working-directory: photo_story
 
   hygiene:
     name: 公开仓库卫生检查(不得提交密钥/数据/个人部署信息)
